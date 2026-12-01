@@ -1,0 +1,30 @@
+TAKTWERFT W8 STUDIO 1.1.0
+Musician assessment build · 1 December 2026
+
+Studio edition
+The Studio edition adds a rendered steel faceplate, molded step pads, ivory-style keys and six rotary adjustments to the native W8 editor. Two horizontal faders control volume and pan. Their scales and detents provide position cues. The optional local click starts off. Trackpad haptics depend on hardware support. Audition and the Audio Unit both use this editor. The source includes the faceplate texture.
+
+Release verification
+The Studio release build and its automated checks passed on an Apple silicon Mac running macOS 27.0.1. The universal AU and Audition app include arm64 and x86_64 binaries targeting macOS 12. Build-time signature verification passed for both bundles and the embedded AU.
+
+The AU editor responded to both fader and rotary drags, retained a captured detent across small changes in pointer position, released the detent when the drag moved past its threshold, and accepted fine adjustments. Tests also covered range limits, octave transitions, feedback requests, keyboard entry and accessibility actions. The check confirmed when the software requests feedback. A musician still needs to judge its physical feel on a supported trackpad.
+
+The bundled Audition app opened the native editor and ran the sequencer through the default audio-output callback. Seventy-three output buffers contained synthesized sound before test muting. The screenshots in this package were captured from the Studio editor during testing.
+
+Editor regression
+The Studio label renderer supplies system defaults for absent font and colour attributes. Tests rendered readable labels with both absent, then exercised highlighted controls through 14 native accessibility presses. This covers the editing path associated with an earlier Audition crash.
+
+Studio sequencing and routing
+The native AUv2 MIDI processor ran through Apple’s AudioComponent and AUAudioUnit host interfaces on Apple silicon. All 413 demo notes started within one sample of their expected time and had matching releases. Eight separately instantiated Apple software instruments each received the events on their assigned channel and produced audio. The 144 sequencer assertions covered independent track lengths, transport, timing, MIDI capture, quantization, mixer changes and note release. External MIDI capture, both quantize settings, concurrent input, overload recovery, bypass, panic, factory presets and project-state restore all passed in the Studio host tests.
+
+Apple’s MIDI file reader imported the 12-bar Relay Study at 112 BPM. The file contained the expected eight musical tracks and tempo map. The audio preview includes the release tail.
+1 Bass 72 notes · 2 Pulse 72 · 3 Glass 24 · 4 Signal 21
+5 Kick 48 · 6 Snare 36 · 7 Hats 108 · 8 Wood 32
+
+Host and hardware boundaries
+Logic Pro was unavailable on the development Mac. Installed discovery, Logic’s out-of-process editor, actual internal track routing and reopening a song with W8 still need a check in Logic. The guide gives Apple’s routing procedure and a two-track listening test. MIDI input tests on this Mac use the host’s public MIDI event API. Physical keyboard input, a standalone electronic board and an Intel Mac remain untested. 
+
+The bundles stay inside the project. Apple’s auval tool requires an installed component. On the 1.0 build, the project-local component was invisible to auval and Apple’s separate validation service. This edition has no installed auval pass. The macOS assessment builds use ad-hoc code signatures. Apple has not notarized this release.
+
+Reproduction
+build.sh builds the plug-in and Audition application. check.sh exercises the engine, AU bridge, routing, capture, playback, editor, faders, rotary controls and MIDI-file import. Both scripts write under build/. The musician’s instructions are in Guide.html.

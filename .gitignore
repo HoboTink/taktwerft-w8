@@ -1,0 +1,18 @@
+build/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.o
+*.dSYM/
+*.zip
+*.app/
+*.component/
+# Render intermediates and final audio/video are generated locally.
+*.m4a
+*.wav
+*.mp4
+*.ffconcat
+*.ffmeta
+*.tsv
+film/*.png
+film/*.jpg

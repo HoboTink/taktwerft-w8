@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Service · Taktwerft W8 Studio</title>
+<style>
+:root{color-scheme:light;--paper:#f2eee2;--ink:#172320;--muted:#455a52;--line:#bbc2b6;--accent:#974112;--dark:#17221f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 "Avenir Next","Helvetica Neue",system-ui,sans-serif}
+main,header,footer{width:min(1280px,100% - 64px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 18px;border-bottom:2px solid var(--ink);gap:20px}
+.brand{font-weight:750;letter-spacing:.09em;font-size:15px}.model{margin-left:8px;padding:3px 8px;background:var(--ink);color:var(--paper);letter-spacing:.03em}
+.meta{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-family:"DIN Alternate","Avenir Next Condensed","Helvetica Neue",system-ui,sans-serif;font-weight:700;font-size:clamp(54px,6.1vw,84px);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(23px,2vw,29px);letter-spacing:-.035em;line-height:1.12}h3{font-size:19px;letter-spacing:-.02em}
+a{color:#824020;text-decoration-thickness:1px;text-underline-offset:.22em}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #267961;outline-offset:4px}a:hover{text-decoration-thickness:2px}
+.title{display:flex;align-items:end;justify-content:space-between;gap:30px;padding:36px 0 24px}.title p{max-width:33em;color:var(--muted);font-size:18px}
+.feature{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,1fr);gap:32px;align-items:start}.picture{min-width:0}.frame{background:var(--dark);padding:5px;border-radius:5px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#15201d;border-radius:2px}
+.caption{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:14px;color:var(--muted)}.caption a{white-space:nowrap}
+.hands{border-top:5px solid var(--accent);padding:18px 0 0}.hands h2{margin-bottom:16px}
+ol{margin:0 0 12px;padding-left:1.65em}li{padding-left:.18em;margin:0 0 .68em}li::marker{font-family:Menlo,monospace;font-size:.87em;color:var(--accent)}
+.files{font-size:14px;color:var(--muted);margin:12px 0 0}.hands .files a{white-space:nowrap}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;padding:23px 0 20px;border-top:1px solid var(--line)}
+.lower p{margin:9px 0 0;max-width:48em}.action{display:inline-block;margin-top:10px;font-weight:650}
+details{margin:8px 0 0}summary{cursor:pointer;font-size:14px;color:var(--muted);width:fit-content}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:10px 0;font-size:14px}dt{font:13px/1.7 Menlo,monospace;color:var(--accent)}dd{margin:0}
+footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:19px 0 30px;color:var(--muted);font-size:14px}footer a{margin-right:17px}
+@media(max-width:880px){.title{align-items:start;flex-direction:column;gap:10px}.feature{grid-template-columns:1fr;gap:23px}.hands{max-width:none}.lower{gap:24px}}
+@media(max-width:620px){main,header,footer{width:calc(100% - 32px)}.title{padding:26px 0 18px}.lower{grid-template-columns:1fr}.caption,footer{flex-wrap:wrap;gap:5px}.brand{font-size:13px}.meta{font-size:11px}}
+@media print{.feature,.lower{display:block}header,.title,.lower,footer{padding:8px 0}h1{font-size:40px}video{max-width:55%}.hands,article{margin-top:15px}.frame{background:transparent;padding:0}.caption{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">TAKTWERFT <span class="model">W8</span></div><div class="meta">STUDIO 1.1.0 &nbsp; / &nbsp; macOS</div></header>
+<main>
+<div class="title"><h1>Night Service</h1><p>A one-bar bass figure, a three-bar glass melody and a kick you can change with one press.</p></div>
+<div class="feature"><section class="picture" aria-label="Night Service performance"><div class="frame">
+<video controls playsinline preload="metadata" aria-label="Night Service, 35-second stereo performance with on-screen musical cues" poster="__POSTER__"><source src="Night Service.mp4" type="video/mp4">Open Night Service.mp4 in QuickTime Player.</video>
+</div><div class="caption"><span>Native W8 editor &nbsp;·&nbsp; Audition’s eight voices &nbsp;·&nbsp; Original music</span><a href="Night Service.mp4">Open the film</a></div>
+<details><summary>Listening notes</summary><dl><dt>0:00</dt><dd>The low bass figure repeats each bar.</dd><dt>0:09</dt><dd>Kick step 15 is switched on. The first extra drum hit lands at 0:10.45.</dd><dt>0:17</dt><dd>The three pages follow the higher Glass melody while Bass continues its one-bar loop.</dd><dt>0:26</dt><dd>All eight rows reach their first step together at bar 13.</dd></dl></details></section>
+<aside class="hands"><h2>Play it on your Mac</h2>
+<ol><li>Extract the ZIP. In Finder, open <strong>Taktwerft W8 Audition.app</strong> from this folder.</li><li>Choose <strong>File → Open Pattern…</strong> and select <strong>Night Service.aupreset</strong> from this folder.</li><li>Click <strong>Play host</strong>. In row <strong>05 Kick</strong>, click pad <strong>15</strong>. Click it again to compare. The preset starts with that pad off.</li></ol>
+<p class="files">Prefer your own sounds? Import the <a href="Night Service.mid">eight-track MIDI file</a> into your DAW.</p>
+</aside></div>
+<div class="lower"><article><h2>Change the phrase</h2><p>Click the name <strong>Glass</strong> on row 03. Switch its length from <strong>48</strong> to <strong>16</strong>. The first bar now repeats over the bass. Switch back to <strong>48</strong> to hear the longer answer again. The other rows keep playing.</p><p>Use <strong>File → Save Pattern As…</strong> to keep your version.</p></article>
+<article><h2>Put W8 on a Logic track</h2><p>The native MIDI effect passed timing, state recall and eight-instrument routing tests on Apple silicon. Logic itself still needs a hands-on check. The listening test starts with two of your own patches and finishes with a MIDI region you can inspect.</p>
+<a class="action" href="Logic check.html">Run the Logic check →</a></article></div>
+</main><footer><div><a href="Guide.html">Full guide</a><a href="Install and remove.txt">Install and remove</a><a href="Validation.txt">Test results</a></div><span>Which move would you reach for next in a session?</span></footer>
+</body></html>

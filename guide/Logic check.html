@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>W8 Studio · Logic session check</title>
+<style>
+:root{font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#172f32;background:#eeece5}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:54rem;margin:2rem auto;background:#fffdf5;padding:2.6rem 3.5rem}
+header{border-top:4px solid #214749;padding-top:.8rem}
+.edition{font-size:.83rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#375858}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.13}
+h1{font-size:clamp(2rem,5vw,3rem);margin:.48rem 0 .6rem}
+h2{font-size:2rem}
+h3{font-size:1.24rem;line-height:1.25;margin-bottom:.35rem}
+.lead{max-width:43rem}
+.test{margin:1.35rem 0}
+ol,ul{padding-left:1.2rem}
+li{padding-left:.12rem}
+li+li{margin-top:.2rem}
+.pass{border-left:3px solid #3d7167;background:#eef1e8;margin-top:.48rem;padding:.34rem .7rem;color:#153d38}
+.pass b{margin-right:.35em}
+.sheet+.sheet{border-top:1px solid #adb7ac;margin-top:2rem;padding-top:1.8rem}
+a{color:#135962;text-underline-offset:.16em}
+a:focus-visible{outline:2px solid #80501c;outline-offset:3px}
+.refs,footer{font-size:.88rem;color:#374c4b}
+.refs{margin:.55rem 0 0}
+.refs a{white-space:normal}
+footer{border-top:1px solid #b8c1b6;margin-top:1.4rem;padding-top:.75rem}
+@media(max-width:640px){main{margin:0;padding:1.3rem}h2{font-size:1.7rem}}
+@page{size:letter;margin:.55in .68in}
+@media print{
+  :root{font-size:10.45pt;line-height:1.36;background:white;color:#132a2a}
+  main{width:auto;max-width:none;margin:0;padding:0;background:white}
+  header{padding-top:.45rem}
+  .edition{font-size:9pt}
+  h1{font-size:25pt;margin:.34rem 0 .4rem}
+  h2{font-size:21pt}
+  h3{font-size:13pt}
+  .test{margin:.93rem 0;break-inside:avoid}
+  .pass{background:transparent;margin-top:.32rem;padding:.12rem .6rem}
+  .sheet+.sheet{break-before:page;page-break-before:always;border:0;margin:0;padding:0}
+  .refs,footer{font-size:9pt}
+  footer{margin-top:.85rem}
+}
+</style>
+</head>
+<body><main>
+<div class="sheet">
+<header><p class="edition">Taktwerft W8 Studio · 1.1.0</p>
+<h1>Logic session check</h1>
+<p class="lead">Use a fresh 4/4 project and a patch you know. The first test puts one bar of W8’s output into the Piano Roll so you can hear, count and edit it.</p></header>
+
+<section class="test"><h3>Load W8 and follow Logic’s clock</h3>
+<ol>
+<li>Note your Logic and macOS versions. Install W8 for your Mac account using the <a href="Guide.html#logic">musician’s guide</a>. In Logic’s <strong>Settings → Plug-in Manager</strong>, look for <strong>Taktwerft / W8</strong> and check the validation result.</li>
+<li>Make a Software Instrument track named <strong>W8 Send</strong>. Load your patch in its Instrument slot and W8 in its MIDI FX slot. Leave the track’s MIDI Out Channel on <strong>All</strong>.</li>
+<li>Load the factory pattern <strong>Relay Study</strong>. Choose W8’s <strong>Host</strong> clock, set Logic to <strong>112 BPM</strong> and play from bar 1. Change Logic to 96 BPM, listen, then return to 112.</li>
+</ol>
+<p class="pass"><b>Pass</b> Logic accepts W8, the editor opens, the BPM follows Logic and the steps stay with the metronome.</p></section>
+
+<section class="test"><h3>Record the four kicks as editable notes</h3>
+<ol>
+<li>Enable only <strong>05 Kick</strong> using the switches at the left of the grid. Its length is 16. Pads <strong>1, 5, 9 and 13</strong> are on. Leave step 15 off and W8’s own Record off.</li>
+<li>Open the menu at the right of W8’s MIDI FX slot and choose <strong>Record MIDI to Track Here</strong>. Two yellow triangles appear immediately below W8.</li>
+<li>Turn Cycle off. Record-enable <strong>W8 Send</strong>. Use Logic’s Record from bar 1 to just past bar 3. Stop. Open the resulting region in the Piano Roll or Event List and inspect <strong>bar 2 only</strong>. Leave region quantization off.</li>
+<li>Bypass W8 in the MIDI FX slot and play the region. Mute the region to hear it drop out. Keep it muted and take W8 out of bypass for the remaining checks.</li>
+</ol>
+<p class="pass"><b>Pass</b> Bar 2 has four note starts on MIDI note <strong>36</strong>, channel <strong>5</strong>, one on each beat. The first velocity is 118 and the next three are 106. The region plays with W8 bypassed. Count note events separately from controller messages.</p>
+<p class="refs"><a href="https://support.apple.com/nl-nl/guide/logicpro/lgcp423beea5/mac">Apple’s MIDI FX recording instructions</a></p></section>
+
+<section class="test"><h3>Cycle, pause and release</h3>
+<p>Enable <strong>01 Bass</strong> and <strong>03 Glass</strong>. Cycle four bars twice. While Logic rolls, press W8 <strong>Pause</strong>, then <strong>Start</strong>. Try W8 <strong>Stop</strong>, restart Logic from bar 1, then press W8 <strong>Start</strong>. Press <strong>Panic</strong> while a sustaining patch sounds.</p>
+<p class="pass"><b>Pass</b> The cycle lands on the downbeat. Pause holds sequence position. Stop resets and waits for Start. Panic releases held notes and stops further triggers. A patch’s normal release or reverb tail can still decay.</p></section>
+</div>
+
+<div class="sheet"><h2>Play through your own rig</h2>
+<section class="test"><h3>Put Bass and Pulse on different instruments</h3>
+<ol>
+<li>Use Logic 11 or later for internal routing. Keep the yellow tap below W8. Set the <em>audio</em> Output of <strong>W8 Send</strong> to <strong>No Output</strong>. Add two Software Instrument tracks with unmistakably different sounds.</li>
+<li>In each receiver’s Track inspector, set <strong>Internal MIDI In → MIDI to Track → W8 Send</strong>. If there is a Record source menu, choose the internal signal only. Set <strong>MIDI In Channel</strong> to 1 on the bass receiver and 2 on the other. Leave MIDI Out Channel on All. Enable Input Monitoring on both.</li>
+<li>Rearm W8 with Start. Enable only W8 Bass, then only Pulse, then both. On Bass, move <strong>Volume · CC7</strong> and <strong>Pan · CC10</strong>. Listen with a patch that responds to those controllers.</li>
+</ol>
+<p class="pass"><b>Pass</b> Each lane sounds on its assigned receiver. Changing Bass leaves Pulse alone. W8 transmits MIDI volume and pan. The patch determines the audible response. Repeat with six receivers on channels 3–8 to test all eight together.</p>
+<p class="refs"><a href="https://support.apple.com/en-ng/guide/logicpro/lgcp1efa7c4d/mac">Apple’s internal MIDI routing</a> · <a href="https://support.apple.com/en-gu/guide/logicpro/lgcpfe5986f5/mac">Track channel settings</a></p></section>
+
+<section class="test"><h3>Record your keyboard with and without quantization</h3>
+<ol>
+<li>Select <strong>W8 Send</strong> in Logic, choose your keyboard as its MIDI Input and enable input monitoring there. In W8 select and enable Bass. Turn W8 <strong>Record</strong> and <strong>Quantize 1/16</strong> on. Start Logic playback.</li>
+<li>Tap and release one distinctive note slightly late. Turn W8 Record off after release. Option-click its new pad to inspect it. Repeat on a different step with W8 Record on and Quantize off, then disarm W8 Record.</li>
+</ol>
+<p class="pass"><b>Pass</b> Both steps retain pitch and strike velocity. The quantized note shows <strong>Offset 0</strong>. The deliberately late note shows a positive offset if played less than half a step late. Offset spans −49% to +50% of a sixteenth. Gate spans 1–100% of one step.</p></section>
+
+<section class="test"><h3>Reopen the session</h3>
+<p>Turn <strong>Kick 15</strong> on, leave <strong>Glass</strong> at 48 steps and give the bass a distinctive pan value. Save the Logic project, close it, then reopen it. Check those three settings and play the recorded keyboard steps.</p>
+<p class="pass"><b>Pass</b> The edited pattern, track lengths, mixer settings and captured notes return. If a check fails, the useful details are the first failed step, your Logic version, the patch and what you heard.</p></section>
+
+<footer>W8 passed Apple Audio Unit host tests on Apple silicon. This checklist is for first-hand verification in Logic. <a href="Validation.txt">Build test results</a> · <a href="Guide.html">Musician’s guide</a></footer>
+</div></main></body></html>

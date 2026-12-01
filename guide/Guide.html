@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerft W8 Studio · Musician’s guide</title>
+<style>
+:root{color-scheme:light;--ink:#242d31;--muted:#4b575c;--paper:#efefeb;--panel:#faf9f5;--rule:#c1c5c5;--accent:#97440f;--dark:#252d31}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#d4d6d5;color:var(--ink);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+main{max-width:1000px;margin:30px auto 60px;background:var(--paper);border:1px solid #b6bcae;box-shadow:0 12px 32px #2633261a}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px clamp(22px,5vw,56px);color:#f5f0de;background:var(--dark);border-top:5px solid #d67b45}
+.brand{font:700 23px/1.1 "DIN Alternate",-apple-system,sans-serif;letter-spacing:.06em}.model{font:600 18px/1.2 ui-monospace,Menlo,monospace;color:#ffad74}
+nav{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--rule);padding:11px clamp(22px,5vw,56px);font-size:15px}
+a{color:#80401e;text-underline-offset:.14em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #007565;outline-offset:3px}
+nav a{color:var(--ink);font-weight:600}section{padding:34px clamp(22px,5vw,56px);border-bottom:1px solid #bbc2b0}
+section:last-child{border:0}h1,h2,h3,p,figure,ol,ul,dl{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.025em}h1{font-size:clamp(40px,6.2vw,65px);margin-bottom:12px}h2{font-size:clamp(31px,4vw,44px);margin-bottom:14px}h3{font-size:22px;margin-bottom:9px}
+.lead{font-size:21px;line-height:1.46;max-width:40em;color:#424b4f}.topline{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.mark{font:600 14px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+.demo{padding:17px 19px;margin:20px 0;background:var(--dark);color:#f1eddc;border-left:4px solid #e5915e;border-radius:3px}
+.demo a{color:#ffbc8f}.demo p,.notice p{margin:0}.listen{display:block;width:min(430px,100%);height:34px;margin-top:13px}
+figure{margin-top:18px}figure img{display:block;width:100%;height:auto;border:1px solid #a4ad9b;border-radius:5px}figcaption{font-size:15px;color:var(--muted);margin-top:7px;line-height:1.42}
+p+p, p+ol, p+ul, ol+p,.refs{margin-top:11px}ol,ul{padding-left:1.3em}li{padding-left:.2em}li+li{margin-top:9px}li::marker{font-weight:650;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.card{border:1px solid var(--rule);border-radius:4px;background:var(--panel);padding:16px 18px}
+.notice{border-left:4px solid #bc632f;background:#f7eedc;padding:13px 17px;margin:18px 0}
+h3.sub{border-top:1px solid var(--rule);padding-top:18px;margin-top:20px}
+kbd,code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}kbd{padding:1px 4px;border:1px solid #b6bdaf;border-bottom-width:2px;border-radius:3px;background:#f7f7ec}
+code.path{display:block;overflow-wrap:anywhere;font-size:1em;padding:10px 12px;border:1px solid var(--rule);border-radius:3px;background:#fcfbf0;margin:7px 0}
+dl.controls{display:grid;grid-template-columns:minmax(128px,25%) 1fr;margin:16px 0;background:var(--panel);border-bottom:1px solid var(--rule)}dt,dd{padding:10px 12px;border-top:1px solid var(--rule);margin:0}dt{font-weight:650}dd{border-left:1px solid var(--rule)}
+.route{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:15px 18px;background:var(--dark);color:#f4f0de;border-radius:4px;margin:17px 0;font-weight:600}.route b{color:#ffb583}
+.refs{font-size:15px;color:var(--muted)}.refs a{display:inline}.compact li+li{margin-top:6px}
+@media(max-width:680px){main{margin:0;border:0}.grid{grid-template-columns:1fr}.topline{align-items:start}.mark{font-size:12px}.route{justify-content:start}section{padding-top:26px;padding-bottom:26px}.lead{font-size:18px}dl.controls{grid-template-columns:minmax(104px,34%) 1fr}dt,dd{padding:8px}body{font-size:16px}}
+@media print{
+@page{size:letter;margin:.56in .61in}html,body,main{background:white;box-shadow:none;border:0;color:#18241c}main{max-width:none;margin:0}body{font-size:10.7pt;line-height:1.34}nav,.listen{display:none}header{padding:0 0 9px;color:#1d2d20;background:none;border-top:0;border-bottom:2px solid #b96a3c}.brand{font-size:16pt}.model{font-size:11pt;color:#364738}
+section{page-break-before:always;border:0;padding:0}section:first-of-type{page-break-before:auto;padding-top:16px}h1{font-size:34pt;margin-bottom:6px}h2{font-size:26pt;margin-bottom:8px}h3{font-size:14pt;margin-bottom:6px}.lead{font-size:13pt;line-height:1.35}
+.demo,.notice,.route,.card,dl.controls{background:white;color:#18241c}a,.demo a{color:#543c27}.demo{margin:10px 0;padding:7px 12px;border:1px solid #bbc2b0;border-left:3px solid #b96a3c}.grid{gap:10px;margin:10px 0;break-inside:avoid}.card{padding:9px 12px}.notice{padding:8px 12px;margin:10px 0}.route{border:1px solid #bbc2b0;padding:8px;margin:10px 0}.route b{color:#804421}.refs,figcaption{font-size:9.5pt}
+figure{margin:8px auto 0;text-align:center;break-inside:avoid}figure img{width:auto;max-width:100%;height:auto;max-height:4.15in;margin:0 auto}figcaption{max-width:46em;margin:5px auto}
+p+p,p+ol,p+ul,ol+p,.refs{margin-top:6px}li+li,.compact li+li{margin-top:5px}h3.sub{margin-top:13px;padding-top:10px}code.path{padding:5px;margin:4px 0}dl.controls{margin:8px 0}dt,dd{padding:6px 8px}h1,h2,h3{break-after:avoid}li,.notice{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">TAKTWERFT</span><span class="model">W8 STUDIO / MUSICIAN’S GUIDE</span></header>
+<nav aria-label="Guide sections"><a href="#listen">Hear the demo</a><a href="#edit">Edit a pattern</a><a href="#logic">Use Logic</a><a href="#route">Route instruments</a></nav>
+<section id="listen">
+<h1>Hear the first pattern</h1>
+<p class="lead">W8 sends eight looping parts to your instruments. The Audition app pairs each part with its own sound so you can play the original <i>Relay Study</i> pattern immediately.</p>
+<div class="demo"><p><strong>Open Taktwerft W8 Audition.app in the Taktwerft W8 Studio folder</strong> and click <strong>Play host</strong> at the bottom of the window. The host runs at 112 BPM. Click <strong>Stop host</strong> when you’re ready. If you already have an earlier W8 open, save any edits with <strong>File → Save Pattern As…</strong> and quit that copy before opening Studio.</p></div>
+<figure><a href="Taktwerft%20W8.png" aria-label="Open the full-size sequencer screenshot"><img src="Taktwerft W8.png" alt="Studio editor with a steel faceplate, ivory transport keys, eight rows of step pads and a mix of rotary controls and horizontal faders beneath the grid."></a>
+<figcaption>Each column lasts one sixteenth note. Amber pads play. The intensity of the light shows the attack strength.</figcaption></figure>
+<div class="grid">
+<div class="card"><h3>Try a change</h3><p>With the pattern playing, click step <strong>15</strong> in the <strong>05 Kick</strong> row. An extra kick now lands between beat four and the next bar. Click the pad again to hear the original groove.</p></div>
+<div class="card"><h3>Listen or import</h3><p>Play the audio preview, or import the supplied MIDI file into your own session and assign your own sounds. <a href="Relay%20Study.m4a">Relay Study.m4a</a> · <a href="Relay%20Study.mid">Relay Study.mid</a></p><audio class="listen" controls preload="none" src="Relay%20Study.m4a" aria-label="Relay Study audio preview"></audio></div>
+</div>
+</section>
+
+<section id="edit">
+<h2>Edit a pattern</h2>
+<p>Click a track name to edit that row. Choose <strong>Length</strong> 16, 32, 48 or 64, then use <strong>Step Page</strong> to reach later steps. Each row wraps at its own length. In 4/4, the 16-step Bass repeats three times while the 48-step Glass completes one pass.</p>
+<dl class="controls">
+<dt>Switches &amp; pads</dt><dd>The switch at the left of each row enables that track. Click any playable pad to select it and toggle its note. Hold <kbd>Option</kbd> and click to select it for editing while keeping its on/off state. Shortening a track keeps its later steps available if you lengthen it again.</dd>
+<dt>Note &amp; Velocity</dt><dd>Drag a knob up to increase its value or down to decrease it. Hold <kbd>Shift</kbd> as you drag for finer control between detents. For an exact setting, use the plus and minus buttons or enter a value and press <kbd>Return</kbd>. <strong>Note</strong> accepts a name or MIDI number. The pitch scale repeats every octave, with C at the top. The readout gives the note and octave. W8 displays middle C as C3 (60). <strong>Velocity</strong> sets the attack strength from 1 to 127.</dd>
+<dt>Gate % &amp; Offset %</dt><dd><strong>Gate %</strong> sets how much of a step the note lasts, from 1 to 100%. <strong>Offset %</strong> moves the attack earlier or later by a fraction of one step (−49% to +50%). Enter 0 to place an existing note on the grid.</dd>
+<dt>Track controls</dt><dd>Drag the <strong>Volume</strong> and <strong>Pan</strong> faders left or right. The thumb position and scale show their values at a glance. <strong>MIDI channel</strong> chooses the destination (1–16). <strong>Velocity scale</strong> adjusts all attacks on this track, with 127 at full strength. <strong>Volume · CC7</strong> and <strong>Pan · CC10</strong> send channel-wide MIDI controls (0–127, pan centre 64). The receiving synth must respond to those controls. Tracks on the same channel share them.</dd>
+<dt>Detents &amp; feedback</dt><dd>Pan has a centre detent at 64. Timing offset has one at 0. Hold <kbd>Shift</kbd> while dragging a knob or fader to move past the magnetic stops. A supported Mac trackpad can give tactile feedback as you pass a detent. Turn on <strong>Click sound</strong> in the footer for an audible cue when adjusting a control. It starts off.</dd>
+<dt>Keyboard editing</dt><dd>Give a pad focus, then use the arrow keys to select a step or track. <kbd>Space</kbd> toggles that step. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> move by 16 steps within the track.</dd>
+</dl>
+<div class="grid"><div class="card"><h3>Clock &amp; transport</h3><p><strong>Host</strong> follows the host’s tempo, playhead and transport. W8 starts armed. After pressing <strong>Stop</strong>, press <strong>Start</strong> to arm it again. For a free-running pattern, choose <strong>Internal</strong>, set <strong>Tempo / BPM</strong> (20–300), and press <strong>Start</strong>. The host must keep processing the plug-in.</p></div>
+<div class="card"><h3>Pause &amp; silence</h3><p><strong>Pause</strong> releases notes and holds the sequence position. <strong>Start</strong> resumes it. <strong>Stop</strong> resets the sequencer. On the host clock, a fresh start follows the song position. <strong>Panic</strong> stops playback and sends sustain-off, all-notes-off and all-sound-off on every channel.</p></div></div>
+<p class="refs"><a href="Editing%20a%20track.png">See the track and step controls at full size</a>.</p>
+<h3 class="sub">Keep your work</h3>
+<p>Use the plug-in’s setting menu in Logic to save a pattern as a preset. <strong>Relay Study</strong> loads the original demo. <strong>Blank</strong> loads empty lanes. Save your own preset before changing factory patterns. Save the Logic project to retain the plug-in state with the song. In Audition, choose <strong>File → Save Pattern As…</strong> to keep your edits as an Audio Unit preset. Choose <strong>File → Open Pattern…</strong> to use it again. Audition opens with the demo each time.</p>
+</section>
+
+<section id="logic">
+<h2>Play one synth in Logic</h2>
+<p>The Mac Audio Unit targets macOS 12 or later and contains Apple silicon and Intel versions. Start in an empty Logic project so you can hear exactly what the sequencer sends.</p>
+<h3 class="sub">Install for your Mac account</h3>
+<ol>
+<li>Quit Logic. In Finder, choose <strong>Go → Go to Folder…</strong> and paste <code class="path">~/Library/Audio/Plug-Ins/Components</code> If the folder is missing, open its parent folder and create <strong>Components</strong>.</li>
+<li>Copy <strong>Taktwerft W8.component</strong> into that folder. Open Logic and allow its Audio Unit scan to finish.</li>
+<li>Create one <strong>Software Instrument</strong> track. Load a synth or piano in its Instrument slot. In the <strong>MIDI FX</strong> slot above it, choose <strong>Taktwerft → W8</strong>. The manufacturer may appear beneath <strong>Audio Units</strong>.</li>
+<li>Leave W8 on <strong>Host</strong>. Set Logic to 112 BPM for the demo, move its playhead to bar 1, and press Play in Logic. The synth on this strip supplies the sound. If it listens to all MIDI channels, it can play all eight parts with one patch.</li>
+</ol>
+<div class="notice"><p><strong>If W8 is missing,</strong> check Logic’s Settings → Plug-in Manager for manufacturer Taktwerft and use <strong>Reset &amp; Rescan Selection</strong> on W8. This friend build has an ad-hoc code signature and has not been notarized by Apple. A downloaded copy may trigger a Mac security prompt. For a copy you trust, follow Apple’s guidance for that specific item. <a href="https://support.apple.com/en-us/102445">Apple’s guide to opening downloaded software</a></p></div>
+<h3 class="sub">Record a part from a keyboard</h3>
+<ol class="compact">
+<li>Connect the keyboard to your Mac. Select the W8 track in Logic. In its Track inspector, choose the keyboard under <strong>MIDI Input</strong>. Enable input monitoring or record-enable that track as needed. Play a note to confirm you can hear it.</li>
+<li>Click the W8 lane you want to record. Turn on its left switch and click W8’s <strong>Record</strong> button. Turn on <strong>Quantize 1/16</strong> to snap new attacks to the nearest sixteenth. Turn it off to keep the timing as a step offset.</li>
+<li>Start playback and play one note at a time. The last note entered in each cell sets its pitch and velocity. Releasing the key sets the gate up to one step. Turn W8 <strong>Record</strong> off after the take. W8 records into its own grid during playback. Use Logic’s Record when you also want a MIDI region.</li>
+</ol>
+</section>
+
+<section id="route">
+<h2>Give each part its own instrument</h2>
+<p>W8 emits one MIDI stream containing eight channel assignments. Logic can tap the MIDI FX output on one instrument track and feed it into other tracks. Start with two different sounds and check their channels before adding six more.</p>
+<div class="route" aria-label="Signal path"><span>W8 sender</span><b aria-hidden="true">→</b><span>MIDI FX output</span><b aria-hidden="true">→</b><span>Channel filter</span><b aria-hidden="true">→</b><span>Receiver synth</span></div>
+<p class="notice"><strong>Logic verification.</strong> Apple documents internal track routing from Logic Pro 11.0. The <strong>Record</strong> source menu arrived in 11.1. On the build Mac, eight separate Apple software instruments each played their assigned W8 channel. Logic itself was unavailable. The following setup combines Apple’s routing and channel-filter instructions and still needs the two-track check in your version of Logic.</p>
+<ol>
+<li><strong>Make the sender.</strong> On the Software Instrument track containing W8, name the track <strong>W8 Send</strong>. Keep its <strong>MIDI Out Channel</strong> on <strong>All</strong> to preserve channel numbers. From W8’s MIDI FX slot menu, choose <strong>Record MIDI to Track Here</strong> to tap the processed MIDI. Set the sender strip’s <em>audio</em> Output to <strong>No Output</strong> so its own synth does not double the receivers.</li>
+<li><strong>Add two receivers.</strong> Make two Software Instrument tracks. Give the first a bass patch and the second a clearly different pluck. On each, open the Track inspector and set <strong>Internal MIDI In → MIDI to Track → W8 Send</strong>. Under <strong>Record</strong>, select the internal source only if that menu is available.</li>
+<li><strong>Split by channel.</strong> Set the bass receiver’s <strong>MIDI In Channel</strong> to <strong>1</strong> and the pluck’s to <strong>2</strong>. Keep their <strong>MIDI Out Channel</strong> on <strong>All</strong>. Turn on <strong>Input Monitoring</strong> on both to listen. To capture regions, record-enable the receivers and start recording in Logic.</li>
+<li><strong>Check the separation.</strong> In W8, turn off lanes 2–8, leaving only <strong>01 Bass</strong>. Play Logic. Only the bass receiver should sound and show meter activity. Turn Bass off and <strong>02 Pulse</strong> on. Only the pluck receiver should respond. If both still play, check the receivers’ input-channel filters, internal sources and the sender’s audio output.</li>
+<li><strong>Extend to eight.</strong> Add receivers on channels 3–8 and enable the matching W8 lanes. The demo channel order is <strong>1 Bass · 2 Pulse · 3 Glass · 4 Signal · 5 Kick · 6 Snare · 7 Hats · 8 Wood</strong>. In Logic you choose the sound for each channel. Each receiver can have its own synth, fader and effects.</li>
+</ol>
+<p class="refs">Apple references — <a href="https://support.apple.com/en-ng/guide/logicpro/lgcp1efa7c4d/mac">Internal MIDI routing</a> · <a href="https://support.apple.com/en-gu/guide/logicpro/lgcpfe5986f5/mac">Track input and output parameters</a> · <a href="https://support.apple.com/en-ca/126835">Logic Pro 11 release notes</a>.</p>
+<p class="refs">For the build and playback test results, open <a href="Validation.txt">Validation.txt</a>.</p>
+</section>
+</main>
+</body>
+</html>

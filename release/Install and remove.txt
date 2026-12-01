@@ -1,0 +1,37 @@
+TAKTWERFT W8 STUDIO 1.1.0
+Musician edition for macOS
+
+First listen
+
+Double-click the ZIP in Finder. Open Start Here.html from the extracted folder. The listening film, patterns and guides open locally. For hands-on playback, double-click Taktwerft W8 Audition.app. It opens with Relay Study. To play Night Service, use File → Open Pattern…, choose Night Service.aupreset, then click Play host. Use Stop host to end playback. Use File → Save Pattern As… to save edits under a new name. A fresh launch starts with the factory demo.
+
+Requirements
+
+W8 targets macOS 12 or later. Both the app and plug-in contain Apple silicon and Intel code. Playback, preset recall and the native editor were exercised on an Apple silicon Mac running macOS 27.0.1. Earlier versions of macOS and an Intel Mac still need a playback check. Audition uses the Mac’s current audio output. A compatible haptic trackpad provides optional tactile feedback. A mouse can use the optional Click sound control. Audition can be played directly from this folder without a Logic installation.
+
+Logic uses the supplied AUv2 MIDI effect. Put an instrument after W8 to hear it. The receiver routing described in Guide.html uses Logic Pro 11 or later. Logic 11.1 added a Record source menu used by the guide. For first-hand checks with the installed plug-in, a physical MIDI keyboard, and a saved Logic project, open Logic check.html.
+
+Install the plug-in for your Mac account
+
+1. Quit Logic. In Finder, choose Go → Go to Folder… and enter the path on the next line.
+   ~/Library/Audio/Plug-Ins/Components
+   If Components is missing, open its parent Plug-Ins folder and create a folder named Components.
+2. Copy Taktwerft W8.component from this kit into Components. If you already have a W8 component there, keep a copy of the previous version outside Components before replacing it.
+3. Open Logic and let its Audio Unit scan finish. In a new empty project, create a Software Instrument track and load a synth. In the MIDI FX slot above the instrument, look for Taktwerft → W8. For the demo, set Logic to 112 BPM, move the playhead to bar 1 and press Play.
+4. If W8 is missing, check Settings → Plug-in Manager, select W8, and use Reset & Rescan Selection. Record the exact validation message if the scan fails. Guide.html describes the eight-part setup. Logic check.html has a short test for the first two instruments.
+
+About Mac security
+
+The bundles carry ad-hoc signatures for this assessment release. This edition has no Apple Developer ID signature or Apple notarization. macOS may block a copy received from another person. If that happens, check the exact alert and confirm the copy came from the sender you trust. Apple describes its per-item options here.
+https://support.apple.com/en-us/102445
+
+Keep your patterns and remove W8
+
+Save edited patterns outside the extracted kit. If a song needs a permanent performance, keep the project and capture its MIDI or audio before removing W8. Quit Logic and Audition. In your account’s Components folder, move just Taktwerft W8.component to the Trash. If you previously set aside another version, you can put that copy back. Reopen Logic. To remove Audition, move the app or the extracted kit to the Trash after moving out patterns you want to keep.
+
+Apple’s guide to the Components folders
+https://support.apple.com/en-us/102239
+
+Build and validation notes
+
+Validation.txt records the tests and their limits. The package includes SHA256SUMS.txt with a checksum for each delivered file. Buildable source and the developer’s checks are in the separate Taktwerft W8 Studio 1.1.0 developer ZIP.
